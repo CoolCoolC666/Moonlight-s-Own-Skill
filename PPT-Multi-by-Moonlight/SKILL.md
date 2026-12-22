@@ -118,6 +118,15 @@ description: 制作、重排或校对中短篇演示文稿（PPTX / 飞书 Slide
 - **用户后加的贴纸**：最终稿 P1 底部有用户后加的像素头像贴纸；不要以“破坏统一”为由删掉，最多提示位置或大小。
 - **占位式标题未换**：P2“此处还有三个办法！！！”、P7“此处为三个办法！！！”仍是口语化占位；正式提交前询问是否换成判断句，别擅自改口吻。
 
+## 可选连接器（非依赖）
+
+核心流程不依赖外部连接器：本案例走本地 PPTX + PowerPoint 渲染，**没有使用 Canva 连接器**。若宿主提供 Canva、WPS 365 AIPPT（含稻壳模板）、美图设计室或飞书 Slides，可将它们放在“生成初稿 / 套模板 / 导出 / 在线协作”环节，但导出后仍须执行 Step 6 的审计 + 真实渲染。完整对照、接口链路与限制见 [`references/connectors.md`](references/connectors.md)。
+
+- **Canva（官方 MCP）**：适合品牌模板 / 视觉初稿 / 导出 PPTX；需 OAuth，导出前确认格式，导出后重点查字体替换与压叠。
+- **WPS 365 AIPPT / 金山文档（稻壳模板）**：适合主题或文档快速出中文初稿、套模板；需企业/开放平台授权或 AI PPT 权益，生成后回本地逐页校对。
+- **稻壳儿**：WPS 模板/素材平台，不是独立 Agent 连接器。
+- **美图设计室 / 飞书 Slides**：分别用于美化导出、在线协作；不是核心依赖。
+
 ## 交付清单
 
 - [ ] 主题、场合、时长、交付形态明确；页数与时长匹配
@@ -136,4 +145,5 @@ description: 制作、重排或校对中短篇演示文稿（PPTX / 飞书 Slide
 
 - [`references/design-system.md`](references/design-system.md)：尺寸 / 颜色 / 字体 token、网格与边饰、8 种页面桥段、图表与 QA 细则。
 - [`references/production-workflow.md`](references/production-workflow.md)：从开工单到交付的完整流程、文案模板、最小差异协议与 8 页心理班会实测案例。
+- [`references/connectors.md`](references/connectors.md)：Canva / WPS AIPPT / 稻壳 / 金山文档 / 美图设计室 / 飞书 Slides 的定位、限制与接入原则（2026-12-23 核对）。
 - [`scripts/audit_pptx.py`](scripts/audit_pptx.py)：本地 `.pptx` 页数 / 画布 / 字号 / 字体 / 颜色 / 视频 / 备注扫描。
