@@ -14,8 +14,20 @@ Moonlight 自建、可复用的 Agent Skill 开源合集。每个子目录是一
 1. 浏览对应 Skill 的 `SKILL.md`，先看适用场景与前置依赖。
 2. 将整个 Skill 目录放进你的 Agent Skills 目录，或直接按 `SKILL.md` 的流程手动执行。
 3. 依赖因 Skill 而异：
-   - **PPT-Multi-by-Moonlight**：Python 3 + `python-pptx`；最终校对建议安装 Microsoft PowerPoint 或 LibreOffice 做 1280×720 真实渲染。
+   - **PPT-Multi-by-Moonlight**：Python 3 + `python-pptx`；最终校对建议安装 Microsoft PowerPoint 或 LibreOffice 做 1280×720 真实渲染。**不依赖任何连接器**，本案例未使用 Canva。
    - **english-vocab-unit-doc**：Python 3 + Pillow；写入飞书需 `lark-cli` 与对应权限。
+
+## 可选连接器（PPT Skill）
+
+`PPT-Multi-by-Moonlight` 的核心流程在没有外部连接器时也能完整跑通；下列工具只在需要模板、美化或在线协作时作为**可选前后处理**接入，导出结果仍必须回到本 Skill 的审计 + 真实渲染：
+
+- **Canva（官方 MCP）**：品牌模板 / 视觉初稿 / 改稿 / 导出 PPTX；需 OAuth，受套餐与模板权限限制。
+- **WPS 365 AIPPT / 金山文档 Skill**：主题或文档生成 PPT 初稿，支持企业模板；需企业/开放平台授权或 AI PPT 权益。
+- **稻壳儿（Docer）**：WPS 模板/素材平台，不是独立 Agent 连接器。
+- **美图设计室 `designkit-ppt-design`**：美化、排版与可编辑 PPTX 导出，需宿主连接器授权，可能消耗额度。
+- **飞书 Slides**：在线协作与交付，走 `lark-cli`。
+
+定位、接口链路、限制与信源见 [PPT-Multi-by-Moonlight/references/connectors.md](PPT-Multi-by-Moonlight/references/connectors.md)。
 
 ## 脱敏与占位符
 
